@@ -113,13 +113,6 @@ export default function Login({ onLogin }: { onLogin: (user: User) => void }) {
             </button>
           </form>
 
-          <div className="mt-10 pt-8 border-t border-slate-100 text-center">
-            <p className="text-xs text-slate-400 uppercase tracking-widest font-bold">Demo Credentials</p>
-            <div className="mt-4 flex flex-col gap-2 text-sm text-slate-500">
-              <p>Manager: <span className="font-mono text-indigo-600">manager@example.com</span> / password123</p>
-              <p>Staff: <span className="font-mono text-indigo-600">staff@example.com</span> / password123</p>
-            </div>
-          </div>
         </div>
       </motion.div>
     </div>
