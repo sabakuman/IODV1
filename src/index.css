@@ -19,3 +19,217 @@
     @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
   }
 }
+
+/* PDF Report Styles */
+.pdf-report {
+  width: 900px;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  color: #2c3437;
+  background: #ffffff;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 0 0 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 16px;
+}
+
+.pdf-system-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.pdf-title,
+.pdf-header-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 4px;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  text-transform: uppercase;
+  display: block;
+  width: 100%;
+}
+
+.pdf-meta-right {
+  min-width: 180px;
+  text-align: right;
+}
+
+.pdf-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin-bottom: 24px;
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.pdf-section,
+.pdf-subsection,
+.pdf-entry,
+.pdf-meta-item {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.pdf-label,
+.pdf-section-title,
+.pdf-subsection-title,
+.pdf-meta-title {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  line-break: auto !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  text-transform: uppercase;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.pdf-section-title {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  color: #1e293b;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 4px;
+}
+
+.pdf-subsection-title,
+.pdf-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.pdf-subsection-title {
+  color: #475569;
+  margin: 16px 0 8px 0;
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+.pdf-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.45;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.pdf-body-text {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #334155;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  padding: 4px 0;
+}
+
+.pdf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdf-entry {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fbfcfd;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.pdf-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 6px;
+}
+
+.pdf-entry-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.pdf-entry-date {
+  font-size: 9px;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.pdf-file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.pdf-file-name {
+  font-size: 12px;
+  color: #1f2937;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.pdf-file-type {
+  font-size: 10px;
+  font-weight: 700;
+  color: #4f46e5;
+  white-space: nowrap;
+}
+
+.pdf-footer {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}

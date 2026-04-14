@@ -21,12 +21,14 @@ import {
   Edit2,
   Save,
   X,
-  Archive
+  Archive,
+  FileDown
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import socket from "../lib/socket";
 import { cn } from "../lib/utils";
 import { User } from "../App";
+import { generateTaskReportPDF } from "../lib/pdfGenerator";
 
 export default function TaskDetail({ user }: { user: User }) {
   const { id } = useParams();
@@ -57,6 +59,7 @@ export default function TaskDetail({ user }: { user: User }) {
   const [responseNotes, setResponseNotes] = useState("");
   const [responseDate, setResponseDate] = useState(new Date().toISOString().split('T')[0]);
   const [error, setError] = useState<string | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
 
   const fetchData = async () => {
     try {
@@ -145,11 +148,41 @@ export default function TaskDetail({ user }: { user: User }) {
   };
 
   const handleSendToUndersecretary = async () => {
+    // 1. Validate required field
+    if (!undersecretaryDate) {
+      setError("Date Sent is required.");
+      return;
+    }
+
+    // 2. Log the submission in the system
     await handleStatusChange('Sent to Undersecretary Office', {
+      action_type: 'sent_to_undersecretary',
       sent_to_undersecretary_date: undersecretaryDate,
-      action_type: 'Share with Undersecretary Office',
-      action_note: `Sent on: ${undersecretaryDate}. Notes: ${undersecretaryNotes}`
+      action_note: undersecretaryNotes,
+      submitted_by: user.name,
+      timestamp: new Date().toISOString()
     });
+
+    // 3. Open Outlook compose window
+    // Generate the Task Summary PDF (triggers download)
+    generateTaskReportPDF(task);
+
+    // Prepare Outlook compose
+    const subject = encodeURIComponent(task.topic);
+    
+    // Find the file marked as "Submitted Work"
+    const submittedWorkFile = (task?.files || []).find((f: any) => f.type === "Submitted Work");
+    const submittedWorkName = submittedWorkFile ? submittedWorkFile.original_name : "Submitted Work File";
+    
+    const bodyContent = `${undersecretaryNotes || ""}\n\n---\nAttached Files:\n1. ${submittedWorkName}\n2. TaskReport_${task.reference}.pdf`;
+    const body = encodeURIComponent(bodyContent);
+    
+    // mailto: triggers the default system mail client (Outlook)
+    // Note: Programmatic attachments via mailto: are not supported by browsers.
+    // The user will need to attach the downloaded files manually.
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    
+    setShowUndersecretaryModal(false);
   };
 
   const handleAddResponse = async (followUp: 'Send back to Manager' | 'Archive Directly') => {
@@ -414,6 +447,19 @@ ${(task.files || []).map((f: any) => `[${f.type}] ${f.original_name}`).join('\n'
     a.click();
   };
 
+  const handleExportPDF = async () => {
+    if (!task) return;
+    setIsExporting(true);
+    try {
+      generateTaskReportPDF(task);
+    } catch (err) {
+      console.error("PDF Export failed", err);
+      setError("Failed to generate PDF.");
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   if (loading) return <div className="flex items-center justify-center h-full"><Clock className="animate-spin text-indigo-600" size={48} /></div>;
 
   const isManager = user.role === "manager";
@@ -464,6 +510,15 @@ ${(task.files || []).map((f: any) => `[${f.type}] ${f.original_name}`).join('\n'
               Export Report
             </button>
           )}
+
+          <button 
+            onClick={handleExportPDF}
+            disabled={isExporting}
+            className="flex items-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold transition-all shadow-sm disabled:opacity-50"
+          >
+            {isExporting ? <Clock className="animate-spin" size={18} /> : <FileDown size={18} className="text-indigo-600" />}
+            Export PDF
+          </button>
           
           {isManager && (task.status === 'Pending Review' || task.status === 'Returned to Manager') && (
             <>
@@ -1154,6 +1209,14 @@ ${(task.files || []).map((f: any) => `[${f.type}] ${f.original_name}`).join('\n'
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl">
               <div className="p-8 space-y-6">
                 <h3 className="text-xl font-bold text-slate-900">Send to Undersecretary</h3>
+                
+                {error && (
+                  <div className="p-4 bg-rose-50 text-rose-600 rounded-2xl flex items-center gap-3 text-sm font-medium">
+                    <AlertCircle size={18} />
+                    {error}
+                  </div>
+                )}
+
                 <div className="space-y-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Date Sent (Required)</label>
